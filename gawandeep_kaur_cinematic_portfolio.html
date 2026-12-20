@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gawandeep Kaur — Full-stack &amp; AI Developer</title>
+  <meta name="description" content="Cinematic scroll-driven portfolio of Gawandeep Kaur, Full-stack & AI Developer." />
+  <meta property="og:title" content="Gawandeep Kaur — Full-stack & AI Developer" />
+  <meta property="og:description" content="Full-stack MERN web applications, Generative AI assistants, and Computer Vision systems." />
+  <meta property="og:type" content="website" />
+   <!-- Browser tab icon (Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='38' fill='%2384afe5'%3Eg%3C/text%3E%3C/svg%3E" />
+
+<meta property="og:image" content="./cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Mrs+Saint+Delafield&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP, ScrollTrigger, Lenis, Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+   
+  <style>
+    :root {
+      --bg-black: #07080c;
+      --ink: #0a0b0f;
+      --panel: #11141b;
+      --text-white: #f4f4f2;
+      --pure-white: #ffffff;
+      --text-dim: #9a9ca3;
+
+      --blue: #84afe5;
+      --blue-bright: #8fbaf0;
+      --blue-light: #a3c4f1;
+      --blue-mid: #4f88d8;
+      --blue-deep: #2f66b8;
+
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, monospace;
+      --font-script: 'Mrs Saint Delafield', cursive;
+
+      --nav-h: 68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-black);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+
+    .font-serif { font-family: var(--font-serif); font-optical-sizing: auto; }
+    .font-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+    .font-script { font-family: var(--font-script); font-weight: 400; }
+
+    /* Section Label with 4px blue dot + hairline */
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+    }
+    .sec-label::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+    .sec-label::after {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.35;
+    }
+    .sec-label.dark { color: var(--ink); }
+    .sec-label.dark::before { background: var(--blue-deep); }
+
+    /* Curved SVG Arc Rise Transition */
+    .arc-rise {
+      position: absolute;
+      top: -25.5vh;
+      left: 0;
+      width: 100%;
+      height: 26vh;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .arc-rise svg { width: 100%; height: 100%; display: block; }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(18px, 4vw, 48px);
+      background: linear-gradient(180deg, rgba(7,8,12,0.82), rgba(7,8,12,0));
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+    .wordmark {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+    .wordmark .dot {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--blue); display: inline-block;
+    }
+    .nav-menu {
+      display: flex;
+      gap: clamp(14px, 2.2vw, 28px);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-dim);
+    }
+    .nav-menu a:hover { color: var(--blue-light); }
+    .resume-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(132,175,229,0.45);
+      color: var(--blue-light);
+      background: rgba(7,8,12,0.65);
+    }
+    @media (max-width: 820px) { .nav-menu { display: none; } }
+
+    /* =====================================================================
+       1. HERO (100vh, #07080c)
+       ===================================================================== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      background: var(--bg-black);
+      overflow: hidden;
+      transform-origin: center top;
+    }
+    #hero-ring-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 56% 52%, transparent 25%, rgba(7,8,12,0.72) 78%, #07080c 100%),
+        linear-gradient(180deg, rgba(7,8,12,0.45) 0%, transparent 30%, rgba(7,8,12,0.92) 100%);
+    }
+    .hero-portrait-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 55%;
+  transform: translateX(-50%);
+  height: 88vh;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-portrait {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero-portrait-wrap {
+    left: 50%;
+    height: 55vh;
+  }
+}
+    .hero-portrait-wrap img {
+      height: 100%;
+      width: auto;
+      max-width: 92vw;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 18px 48px rgba(0,0,0,0.85));
+    }
+    .hero-left {
+      position: absolute;
+      left: clamp(20px, 5vw, 64px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      max-width: 560px;
+    }
+    .hero-kicker { color: var(--blue-light); margin-bottom: 12px; }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(42px, 5.4vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    .hero-mask { overflow: hidden; display: block; }
+    .hero-mask span { display: block; }
+    .hero-title em { font-style: italic; color: var(--blue); }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 20px 6px 6px;
+      border-radius: 999px;
+      background: var(--pure-white);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+    .hero-pill .arrow {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--ink); color: var(--pure-white);
+      display: grid; place-items: center;
+    }
+    .hero-quote {
+      position: absolute;
+      right: clamp(20px, 5vw, 64px);
+      bottom: clamp(24px, 5vh, 52px);
+      z-index: 4;
+      max-width: 340px;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--text-dim);
+    }
+    .hero-quote strong { color: var(--pure-white); font-weight: 400; }
+    .hero-quote .sig {
+      font-family: var(--font-script);
+      font-size: 38px;
+      color: var(--blue-light);
+      line-height: 1;
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       2. WHY ME / THE DOOR (pinned, #84afe5 -> 3D Arch -> #f4f4f2 About)
+       ===================================================================== */
+   #door-section {
+  position: relative;
+  background: radial-gradient(circle at 50% 45%, #162338 0%, #090d14 70%, #07080c 100%);
+  color: #f4f4f2;
+  overflow: hidden;
+}
+
+.door-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+}
+
+/* Thin L-shaped connector lines */
+.door-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.door-lines polyline {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.2;
+}
+
+/* 4 Counters */
+.door-counter {
+  position: absolute;
+  z-index: 2;
+  max-width: 240px;
+  pointer-events: none;
+}
+.door-counter .num {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: clamp(2.8rem, 4.5vw, 4.4rem);
+  line-height: 1;
+  color: #f4f4f2;
+  margin-bottom: 10px;
+}
+.door-counter .cap {
+  font-family: 'Space Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: rgba(244, 244, 242, 0.65);
+}
+.dc-tl { top: 18%; left: 7%; }
+.dc-tr { top: 18%; right: 7%; text-align: right; }
+.dc-bl { bottom: 20%; left: 7%; }
+.dc-br { bottom: 20%; right: 7%; text-align: right; }
+
+/* Arch Frame */
+.arch-wrapper {
+  position: relative;
+  width: min(360px, 78vw);
+  height: min(560px, 72vh);
+  border-radius: 999px 999px 10px 10px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  z-index: 3;
+  box-shadow: 0 30px 90px rgba(79, 136, 216, 0.22);
+}
+
+/* Bright vertical light behind doors when they open */
+.arch-glow-interior {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #dff0ff 0%, #9dc5f4 45%, #5b93db 100%);
+  box-shadow: inset 0 0 60px rgba(255, 255, 255, 0.9);
+  z-index: 1;
+}
+
+/* Two 3D Door Leaves */
+.door-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  z-index: 2;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  background: linear-gradient(160deg, #2d62b3 0%, #6ea1df 52%, #a8cdf7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.door-leaf.left {
+  left: 0;
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 10px;
+  transform-origin: left center;
+}
+.door-leaf.right {
+  right: 0;
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 10px;
+  transform-origin: right center;
+}
+
+/* Text sitting on top of the closed arch */
+.door-content {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 28px 28px;
+  color: #ffffff;
+  pointer-events: none;
+}
+.door-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+.door-content h2 {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(2.1rem, 3.2vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+  margin: 0 0 18px;
+}
+.door-content h2 em {
+  font-style: italic;
+}
+.door-content p {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  max-width: 240px;
+  opacity: 0.9;
+}
+.door-content .sig {
+  font-family: 'Mrs Saint Delafield', cursive;
+  font-size: 2.6rem;
+  margin-top: 24px;
+  color: #0b1628;
+  opacity: 0.78;
+}
+
+.door-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(244, 244, 242, 0.55);
+}
+
+/* ABOUT overlay revealed after doors open */
+.about-inside {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: var(--text-white);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding: calc(var(--nav-h) + 24px) clamp(24px, 7vw, 112px);
+  opacity: 0;
+  pointer-events: none;
+}
+.about-inside > div:last-child {
+  min-width: 0;
+}
+.about-arch-img {
+  border-radius: 999px 999px 16px 16px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--blue);
+}
+.about-arch-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.about-statement {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin: 12px 0 16px;
+  max-width: 18ch;
+}
+.about-statement em {
+  font-style: italic;
+  color: var(--blue-deep);
+}
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(10, 11, 15, 0.14);
+  max-width: 620px;
+}
+.about-facts .k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+.about-facts .v {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .door-lines, .door-counter { display: none; }
+  .about-inside { grid-template-columns: 1fr; padding: 80px 24px; overflow-y: auto; }
+}
+
+    /* =====================================================================
+       3. WORK, THE STUDIO (black, pinned, 3D curved reel)
+       ===================================================================== */
+    #work {
+      position: relative;
+      height: 100vh;
+      background: var(--bg-black);
+      overflow: hidden;
+      z-index: 20;
+    }
+    .studio-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 65% 45% at 50% 42%, rgba(132,175,229,0.2), transparent 70%);
+      pointer-events: none;
+    }
+    .studio-floor {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 30%;
+      background: linear-gradient(180deg, rgba(132,175,229,0.08), rgba(7,8,12,0.98));
+      border-top: 1px solid rgba(132,175,229,0.18);
+      pointer-events: none;
+    }
+    .studio-head {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: calc(var(--nav-h) + 18px) clamp(20px, 5vw, 64px) 0;
+    }
+    .studio-counter { font-family: var(--font-serif); font-size: clamp(32px, 4.5vw, 56px); color: var(--blue-light); }
+    .reel-stage {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: min(58vh, 520px);
+  margin-top: 20px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reel-card {
+  position: absolute;
+  width: min(660px, 76vw);
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(132, 175, 229, 0.35);
+  background: var(--panel);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  cursor: pointer;
+  -webkit-box-reflect: below 10px linear-gradient(transparent 55%, rgba(132, 175, 229, 0.16));
+}
+.reel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.reel-card.is-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, rgba(132, 175, 229, 0.22), #0a0b0f 72%);
+}
+
+.reel-card.is-portrait img {
+  width: auto;
+  height: 92%;
+  max-width: 56%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+.reel-card.is-active {
+  border-color: var(--blue-light);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 42px rgba(132, 175, 229, 0.25);
+}
+
+.studio-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .reel-stage {
+    height: 36vh;
+    margin-top: 16px;
+  }
+  .reel-card {
+    width: min(420px, 86vw);
+    -webkit-box-reflect: none;
+  }
+}
+    .reel-card img { width: 100%; height: 100%; object-fit: cover; }
+    .studio-meta {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 18px 24px 0;
+    }
+    .studio-meta h3 { font-family: var(--font-serif); font-size: clamp(26px, 3.6vw, 40px); margin: 4px 0 6px; }
+    .studio-meta p { color: var(--text-dim); font-size: 14px; margin-bottom: 12px; }
+    .watch-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--blue);
+      color: var(--blue-light);
+    }
+
+    /* =====================================================================
+       4. CORE PROJECTS (black, pinned, 01 / 03, 3 beats + white browser)
+       ===================================================================== */
+    #projects {
+      position: relative;
+      height: 100vh;
+      background: var(--bg-black);
+      overflow: hidden;
+      z-index: 30;
+    }
+    .proj-wrap {
+      height: 100%;
+      padding: calc(var(--nav-h) + 18px) clamp(20px, 5vw, 64px) 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .proj-top { display: flex; justify-content: space-between; align-items: center; }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .proj-title-grad {
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 6.2vw, 86px);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--pure-white) 35%, var(--blue-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .proj-hook { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--blue); margin: 8px 0 16px; }
+    .beat-kicker { font-family: var(--font-mono); font-size: 10px; color: var(--blue-light); letter-spacing: 0.18em; text-transform: uppercase; }
+    .beat-text { font-size: 18px; line-height: 1.45; color: var(--text-white); margin: 6px 0 14px; min-height: 54px; }
+    .beat-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+    .beat-dots span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.25); transition: width 0.25s, background 0.25s; }
+    .beat-dots span.active { width: 24px; background: var(--blue); }
+    .proj-stack-line { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); margin-bottom: 14px; }
+    .gh-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 18px; border-radius: 999px; background: var(--pure-white); color: var(--ink);
+      font-family: var(--font-serif); font-size: 15px;
+    }
+    .gh-pill .b-arrow { width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: var(--ink); display: grid; place-items: center; }
+
+    .win-browser {
+      background: var(--pure-white);
+      color: var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.7), 0 0 70px rgba(132,175,229,0.28);
+    }
+    .win-bar {
+      height: 34px; background: #f0f2f5; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(10,11,15,0.08);
+    }
+    .win-dots { display: flex; gap: 5px; }
+    .win-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(10,11,15,0.22); display: block; }
+    .win-pill { font-family: var(--font-mono); font-size: 9px; background: #fff; padding: 3px 12px; border-radius: 999px; color: #555; }
+    .win-body { position: relative; aspect-ratio: 16 / 10; background: #0b0d13; }
+    .win-body img { width: 100%; height: 100%; object-fit: cover; }
+    .win-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 12px 12px;
+      background: #f0f2f5;
+      border-top: 1px solid rgba(10,11,15,0.08);
+    }
+    .win-thumb {
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.65;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .win-thumb.active {
+      opacity: 1;
+      border-color: var(--blue-deep);
+    }
+    .win-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .win-overlay {
+      position: absolute; bottom: 14px; left: 14px; right: 14px;
+      background: rgba(7,8,12,0.86); color: var(--pure-white);
+      border: 1px solid rgba(132,175,229,0.45); border-radius: 10px;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 10px;
+    }
+    .proj-tabs-bottom { display: flex; gap: 24px; flex-wrap: wrap; }
+    .proj-tab-btn { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.16em; }
+    .proj-tab-btn.active { color: var(--pure-white); }
+    .proj-tab-btn.active span { color: var(--blue); }
+
+    /* =====================================================================
+       5. SKILLS (white, pinned ~1 screen, 60Hz physics canvas)
+       ===================================================================== */
+    #skills {
+      position: relative;
+      height: 100vh;
+      background: var(--pure-white);
+      color: var(--ink);
+      overflow: hidden;
+      z-index: 40;
+    }
+    .skills-head {
+      position: relative;
+      z-index: 5;
+      padding: calc(var(--nav-h) + 18px) clamp(20px, 5vw, 64px) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .skills-title { font-family: var(--font-serif); font-size: clamp(32px, 4.5vw, 56px); }
+    .skills-title em { font-style: italic; color: var(--blue-deep); }
+    #skills-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      touch-action: none;
+    }
+
+    /* =====================================================================
+       6. JOURNEY (blazer blue #84afe5, pinned, dial ring)
+       ===================================================================== */
+    #journey {
+      position: relative;
+      height: 100vh;
+      background: var(--blue);
+      color: var(--ink);
+      overflow: hidden;
+      z-index: 50;
+    }
+    .journey-wrap {
+      height: 100%;
+      padding: calc(var(--nav-h) + 18px) clamp(20px, 5vw, 64px) 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .journey-title { font-family: var(--font-serif); font-size: clamp(32px, 4.5vw, 54px); }
+    .journey-title em { font-style: italic; color: var(--pure-white); }
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+      margin: auto 0;
+    }
+    .dial-box { position: relative; width: 320px; height: 320px; margin: 0 auto; }
+    .dial-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; pointer-events: none;
+    }
+    .dial-year { font-family: var(--font-serif); font-size: 56px; line-height: 1; color: var(--ink); }
+    .milestone-period { font-family: var(--font-mono); font-size: 11px; color: var(--pure-white); letter-spacing: 0.18em; text-transform: uppercase; }
+    .milestone-title { font-family: var(--font-serif); font-size: clamp(30px, 4vw, 48px); line-height: 1.08; margin: 8px 0; }
+    .milestone-place { font-family: var(--font-mono); font-size: 10px; opacity: 0.75; margin-bottom: 10px; }
+    .milestone-line { font-size: 17px; max-width: 540px; }
+
+    /* =====================================================================
+       7. RECOGNITION (black, pinned, 01 / 04 + certifications register)
+       ===================================================================== */
+    #recognition {
+      position: relative;
+      height: 100vh;
+      background: var(--bg-black);
+      overflow: hidden;
+      z-index: 60;
+    }
+    .recog-wrap {
+      height: 100%;
+      padding: calc(var(--nav-h) + 18px) clamp(20px, 5vw, 64px) 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .recog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+      margin: auto 0;
+    }
+    .ach-big-num {
+      font-family: var(--font-serif);
+      font-size: clamp(78px, 18vh, 176px);
+      line-height: 1.06;
+      padding-top: 0.08em;
+      overflow: visible;
+      background: linear-gradient(135deg, var(--pure-white), var(--blue-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .ach-bar { width: 220px; height: 3px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; margin-top: 14px; }
+    .ach-bar > i { display: block; height: 100%; width: 0%; background: var(--blue); transition: width 0.35s ease; }
+    .cert-register { border-top: 1px solid rgba(255,255,255,0.14); }
+    .cert-item {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 13px 0;
+      opacity: 0.28;
+      transition: opacity 0.3s ease;
+    }
+    .cert-item.active { opacity: 1; }
+    .cert-item.newest .cert-name { color: var(--blue-light); }
+    .cert-item::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      height: 1px;
+      width: 0%;
+      background: rgba(255,255,255,0.28);
+      transition: width 0.45s ease;
+    }
+    .cert-item.active::after { width: 100%; }
+    .cert-name { font-family: var(--font-serif); font-size: 19px; flex: 1; }
+
+    /* =====================================================================
+       8. CONTACT (black)
+       ===================================================================== */
+    #contact {
+      position: relative;
+      min-height: 100vh;
+      background: var(--bg-black);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: calc(var(--nav-h) + 48px) clamp(20px, 5vw, 64px) 32px;
+    }
+    .contact-h2 { font-family: var(--font-serif); font-size: clamp(38px, 6vw, 72px); line-height: 1.04; margin: 14px auto 28px; max-width: 760px; }
+    .contact-h2 em { font-style: italic; color: var(--blue); }
+    .email-copy {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 14px 28px; border-radius: 999px; background: var(--pure-white); color: var(--ink);
+      font-family: var(--font-serif); font-size: 20px; margin: 0 auto 24px;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 24px; }
+    .contact-sig { font-family: var(--font-script); font-size: 46px; color: var(--blue-light); margin-bottom: 44px; }
+    .footer-bar {
+      margin-top: auto;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12);
+      font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); letter-spacing: 0.16em; text-transform: uppercase;
+    }
+
+    /* Toast & Lightbox */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 60px);
+      background: var(--panel); border: 1px solid var(--blue); color: var(--pure-white);
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 10px 20px; border-radius: 999px; z-index: 400; opacity: 0; pointer-events: none; transition: all 0.3s;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 500; background: rgba(7,8,12,0.92);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-box { width: min(920px, 95vw); background: var(--panel); border: 1px solid rgba(132,175,229,0.35); border-radius: 16px; padding: 18px; }
+    .lightbox-box img { width: 100%; max-height: 72vh; object-fit: contain; border-radius: 10px; margin-top: 12px; }
+
+    /* Mobile responsive stacking */
+    @media (max-width: 860px) {
+      .hero-portrait-wrap { left: 62%; height: 64vh; }
+      .hero-quote { display: none; }
+      .about-inside { grid-template-columns: 1fr; text-align: center; }
+      .about-arch-img { max-width: 210px; margin: 0 auto; }
+      .about-facts { grid-template-columns: repeat(2, 1fr); text-align: left; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .win-browser { order: -1; }
+      .journey-grid { grid-template-columns: 1fr; text-align: center; }
+      .dial-box { width: 220px; height: 220px; }
+      .recog-grid { grid-template-columns: 1fr; }
+      .door-counter { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .arc-rise, .door-leaf, .reel-card { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED TOP BAR -->
+  <header class="topbar">
+    <a href="#hero" class="wordmark">Gawandeep Kaur<span class="dot"></span></a>
+    <nav class="nav-menu" aria-label="Primary">
+      <a href="#about-anchor">About</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="GAWANDEEP-KAUR-CV.pdf" target="_blank" rel="noopener noreferrer" class="resume-btn">Resume ↗</a>
+  </header>
+
+  <!-- 1. HERO -->
+  <section id="hero">
+    <canvas id="hero-ring-canvas"></canvas>
+    <div class="hero-shade"></div>
+
+    <div class="hero-portrait-wrap">
+      <img src="portrait.png" alt="Gawandeep Kaur" onerror="this.onerror=null;this.src='https://placehold.co/540x760/11141b/84afe5?text=Gawandeep+Kaur';" />
+    </div>
+
+    <div class="hero-left">
+      <div class="font-mono hero-kicker">Hi, I'm Gawandeep</div>
+      <h1 class="hero-title">
+        <span class="hero-mask"><span>Full-stack <em>&amp;</em></span></span>
+        <span class="hero-mask"><span><em>AI</em> Developer</span></span>
+      </h1>
+      <a href="#work" class="hero-pill">
+        <span class="arrow">↗</span>
+        <span>See my work</span>
+      </a>
+    </div>
+
+    <div class="hero-quote">
+      “Building <strong>practical web systems</strong> where clean architecture meets <strong>applied intelligence</strong>.”
+      <div class="sig">Gawandeep Kaur</div>
+    </div>
+  </section>
+
+  <!-- 2. WHY ME, THE DOOR (pinned, scrubbed, 3D arch opens to About) -->
+ <section id="door-section">
+  <div id="about-anchor" style="position:absolute;top:58%;left:0;width:1px;height:1px;"></div>
+
+  <div class="door-stage">
+    <!-- Thin connector lines SVG -->
+    <svg class="door-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="310,210 470,210 530,270" />
+      <polyline points="1130,210 970,210 910,270" />
+      <polyline points="310,690 470,690 530,630" />
+      <polyline points="1130,690 970,690 910,630" />
+    </svg>
+
+    <!-- 4 Counters around arch -->
+    <div class="door-counter dc-tl">
+      <div class="num" data-target="8.74" data-dec="2">8.74</div>
+      <div class="cap">CGPA · B.Tech CSE<br>Punjabi University Patiala</div>
+    </div>
+    <div class="door-counter dc-tr">
+      <div class="num" data-target="2" data-dec="0">2</div>
+      <div class="cap">Internships Completed<br>Dotsquares &amp; CodeAlpha</div>
+    </div>
+    <div class="door-counter dc-bl">
+      <div class="num" data-target="4" data-dec="0" data-plus="1">4+</div>
+      <div class="cap">Full-Stack &amp; AI Projects<br>Built &amp; Shipped</div>
+    </div>
+    <div class="door-counter dc-br">
+      <div class="num" data-target="10" data-dec="0">Top 10</div>
+      <div class="cap">Finalist · TechSprint<br>Build with Google</div>
+    </div>
+
+    <!-- Glowing Arch Doorway -->
+    <div class="arch-wrapper" id="arch-frame">
+      <!-- Bright glow visible inside when doors swing open -->
+      <div class="arch-glow-interior"></div>
+
+      <!-- Two 3D Door Leaves -->
+      <div class="door-leaf left" id="door-left"></div>
+      <div class="door-leaf right" id="door-right"></div>
+
+      <!-- Text centered inside the closed arch -->
+      <div class="door-content" id="door-content">
+        <div class="door-kicker">• WHY ME</div>
+        <h2>Code that<br>earns real<br><em>results</em></h2>
+        <p>Full-stack MERN engineering paired with Generative AI and Computer Vision.</p>
+        <div class="sig">Gawandeep</div>
+      </div>
+    </div>
+
+    <div class="font-mono door-hint" id="door-hint">Scroll to open the door</div>
+
+    <!-- ABOUT revealed after doors swing open -->
+    <div class="about-inside" id="about-inside">
+      <div class="about-arch-img">
+        <img
+          src="portrait.png"
+          alt="Gawandeep Kaur"
+          loading="lazy"
+        />
+      </div>
+      <div>
+        <div class="sec-label dark">About me</div>
+        <h2 class="about-statement">Full-stack craft with <em>applied AI</em> at the core.</h2>
+        <p style="color:#374151;max-width:560px;line-height:1.65;">
+          B.Tech CSE student at Punjabi University Patiala with internship experience at Dotsquares Pvt Ltd (MERN Stack Intern) and CodeAlpha (AI Intern), building REST APIs, AI assistants, and vision pipelines.
+        </p>
+        <div class="about-facts">
+          <div><div class="k">BASED IN</div><div class="v">Punjab, India</div></div>
+          <div><div class="k">STUDYING</div><div class="v">B.Tech CSE</div></div>
+          <div><div class="k">BATCH</div><div class="v">2023 – 2027</div></div>
+          <div><div class="k">CGPA</div><div class="v">8.74</div></div>
+          <div><div class="k">INTERNED AT</div><div class="v">Dotsquares ,MSoT &amp; CodeAlpha</div></div>
+          <div><div class="k">FOCUS</div><div class="v">MERN &amp; AI</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- 3. WORK, THE STUDIO (black, pinned, 01 / 07) -->
+ <section id="work" aria-label="Selected work">
+  <div class="arc-rise" aria-hidden="true">
+    <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path d="M0,260 Q720,0 1440,260 L1440,260 L0,260 Z" fill="#07080c" />
+    </svg>
+  </div>
+
+  <div class="studio-glow" aria-hidden="true"></div>
+  <div class="studio-floor" aria-hidden="true"></div>
+
+  <div class="studio-head">
+    <div>
+      <div class="sec-label">Selected work</div>
+      <div class="font-mono" style="color:var(--blue-light);margin-top:6px;">Now screening</div>
+    </div>
+    <div class="studio-counter" id="work-counter">01 / 08</div>
+  </div>
+
+  <div class="reel-stage" id="reel-stage"></div>
+
+  <div class="studio-meta">
+    <div class="font-mono" id="work-kind" style="color:var(--blue);">Full-Stack + AI</div>
+    <h3 id="work-title">TRENDORA Boutique Management</h3>
+    <p id="work-line">Order processing, measurements, RBAC, and AI fashion guidance.</p>
+    <div class="studio-actions">
+      <button class="watch-btn" id="work-lightbox-btn" type="button">Watch full screen ↗</button>
+    </div>
+  </div>
+</section>
+
+  <!-- 4. CORE PROJECTS (black, pinned, 01 / 03) -->
+ <section id="projects">
+    <div class="arc-rise">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path d="M0,260 Q720,0 1440,260 L1440,260 L0,260 Z" fill="#07080c" />
+      </svg>
+    </div>
+    <div class="proj-wrap">
+      <div class="proj-top">
+        <div class="sec-label">Core projects</div>
+        <div class="font-mono" id="proj-counter" style="color:var(--blue-light);">01 / 03</div>
+      </div>
+
+      <div class="proj-grid">
+        <div>
+          <div class="font-mono" id="cp-kind" style="color:var(--blue);">Full-Stack + AI</div>
+          <h2 class="proj-title-grad" id="cp-name">TRENDORA</h2>
+          <div class="proj-hook" id="cp-hook">Boutique management with RBAC, Razorpay payments, and AI fashion tools.</div>
+
+          <div class="beat-kicker" id="beat-kicker">The problem</div>
+          <div class="beat-text" id="beat-text">Boutique teams need a reliable way to manage customers, workers, measurements, orders, invoices, payments, and business visibility without scattered manual records.</div>
+          <div class="beat-dots" id="beat-dots">
+            <span class="active"></span><span></span><span></span>
+          </div>
+
+<div class="proj-stack-line" id="cp-stack">React.js · Node.js · Express.js · MongoDB · Redux Toolkit · JWT · Razorpay</div>
+          <a id="cp-live-btn" href="https://boutique-management-system-sable.vercel.app/" target="_blank" rel="noopener noreferrer" class="gh-pill">
+            <span>Live Demo</span>
+            <span class="b-arrow">↗</span>
+          </a>
+        </div>
+        <div class="win-browser">
+          <div class="win-bar">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <div class="win-pill" id="win-url">trendora.app/dashboard</div>
+          </div>
+          <div class="win-body">
+            <img id="win-img" src="./boutique_dash.png" alt="TRENDORA screenshot" onerror="this.onerror=null;this.src='https://placehold.co/900x560/11141b/84afe5?text=TRENDORA';" />
+            <div class="win-overlay">
+              <span id="win-beat-tag">BEAT 01 · PROBLEM</span>
+              <span id="win-metric" style="color:var(--blue-light);">RBAC + Razorpay</span>
+            </div>
+          </div>
+          <div class="win-thumbs" id="win-thumbs"></div>
+        </div>
+      </div>
+
+      <div class="proj-tabs-bottom" id="proj-tabs">
+        <button class="proj-tab-btn active" data-p="0"><span>01</span> TRENDORA</button>
+        <button class="proj-tab-btn" data-p="1"><span>02</span> ZENTICLE</button>
+        <button class="proj-tab-btn" data-p="2"><span>03</span> CareerPilot AI</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SKILLS (white, pinned ~1 screen, 60Hz physics canvas) -->
+  <section id="skills">
+    <div class="arc-rise">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path d="M0,260 Q720,0 1440,260 L1440,260 L0,260 Z" fill="#ffffff" />
+      </svg>
+    </div>
+    <div class="skills-head">
+      <div>
+        <div class="sec-label dark">Skills</div>
+        <h2 class="skills-title">The stack, <em>in your hands</em></h2>
+      </div>
+      <div style="text-align:right;">
+        <div class="font-mono" style="color:#4b5563;">Black: Core · Blue: AI/Frameworks · White: Platforms</div>
+        <div class="font-mono" style="color:var(--blue-deep);margin-top:4px;">Push them around, or pick one up</div>
+      </div>
+    </div>
+    <canvas id="skills-canvas"></canvas>
+  </section>
+
+  <!-- 6. JOURNEY (blazer blue #84afe5, pinned, dial ring) -->
+  <section id="journey">
+    <div class="arc-rise">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path d="M0,260 Q720,0 1440,260 L1440,260 L0,260 Z" fill="#84afe5" />
+      </svg>
+    </div>
+    <div class="journey-wrap">
+      <div>
+        <div class="sec-label dark">Journey</div>
+        <h2 class="journey-title">Education and <em>experience</em></h2>
+      </div>
+
+      <div class="journey-grid">
+        <div class="dial-box">
+          <svg id="dial-svg" viewBox="0 0 320 320" width="320" height="320">
+            <circle cx="160" cy="160" r="132" fill="none" stroke="rgba(10,11,15,0.22)" stroke-width="10" />
+            <circle id="dial-arc" cx="160" cy="160" r="132" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="829" stroke-dashoffset="829" transform="rotate(-90 160 160)" />
+            <g id="dial-ticks"></g>
+            <line id="dial-hand" x1="160" y1="160" x2="160" y2="38" stroke="#0a0b0f" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="160" cy="160" r="7" fill="#0a0b0f" />
+          </svg>
+          <div class="dial-center">
+            <div class="dial-year" id="dial-year">2023</div>
+            <div class="font-mono" style="font-size:9px;opacity:0.7;">2023–2027</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="milestone-period" id="ms-period">Aug 2023</div>
+          <h3 class="milestone-title" id="ms-title">B.Tech Computer Science &amp; Engineering</h3>
+          <div class="milestone-place" id="ms-place">Punjabi University Patiala · CGPA 8.74</div>
+          <p class="milestone-line" id="ms-line">Foundations in DSA, DBMS, Operating Systems, OOP, and Computer Networks.</p>
+        </div>
+      </div>
+
+      <div class="font-mono" style="opacity:0.75;">Scroll to rotate dial</div>
+    </div>
+  </section>
+
+  <!-- 7. RECOGNITION (black, pinned, 01 / 04 + certifications register) -->
+  <section id="recognition">
+    <div class="arc-rise">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path d="M0,260 Q720,0 1440,260 L1440,260 L0,260 Z" fill="#07080c" />
+      </svg>
+    </div>
+    <div class="recog-wrap">
+      <div>
+        <div class="sec-label">Recognition</div>
+        <h2 style="font-family:var(--font-serif);font-size:clamp(32px,4.5vw,54px);margin-top:6px;">The numbers, and the paper</h2>
+      </div>
+
+      <div class="recog-grid">
+        <div>
+          <div class="font-mono" id="ach-counter" style="color:var(--blue-light);margin-bottom:8px;">01 / 04 · Achievements</div>
+          <div class="ach-big-num" id="ach-num">8.74</div>
+          <div style="font-family:var(--font-serif);font-size:24px;margin-top:8px;" id="ach-caption">B.Tech CSE CGPA</div>
+          <div class="font-mono" id="ach-sub" style="color:var(--text-dim);margin-top:4px;">Punjabi University Patiala</div>
+          <div class="ach-bar"><i id="ach-bar-fill"></i></div>
+        </div>
+
+        <div>
+          <div class="font-mono" id="cert-counter" style="color:var(--blue);margin-bottom:10px;">1 / 5 · Certifications</div>
+          <div class="cert-register" id="cert-register">
+            <div class="cert-item active newest"><span class="font-mono" style="color:var(--blue);">01</span><span class="cert-name">MongoDB &amp; CRUD Operations</span><span class="font-mono" style="font-size:9px;color:var(--text-dim);">MongoDB</span></div>
+            <div class="cert-item"><span class="font-mono" style="color:var(--blue);">02</span><span class="cert-name">Introduction to Cybersecurity</span><span class="font-mono" style="font-size:9px;color:var(--text-dim);">Certification</span></div>
+            <div class="cert-item"><span class="font-mono" style="color:var(--blue);">03</span><span class="cert-name">AI Builder Track — Virtual Summer Internship</span><span class="font-mono" style="font-size:9px;color:var(--text-dim);">MirAI · 2026</span></div>
+            <div class="cert-item"><span class="font-mono" style="color:var(--blue);">04</span><span class="cert-name">Introduction to MS Excel</span><span class="font-mono" style="font-size:9px;color:var(--text-dim);">Certification</span></div>
+            <div class="cert-item"><span class="font-mono" style="color:var(--blue);">05</span><span class="cert-name">Intro to Machine Learning</span><span class="font-mono" style="font-size:9px;color:var(--text-dim);">Certification</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT (black) -->
+  <section id="contact">
+    <div class="arc-rise">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path d="M0,260 Q720,0 1440,260 L1440,260 L0,260 Z" fill="#07080c" />
+      </svg>
+    </div>
+    <div class="sec-label" style="justify-content:center;">Contact</div>
+    <h2 class="contact-h2">Have an idea? Let's <em>build it calmly.</em></h2>
+    <button class="email-copy" id="copy-email" type="button">
+      <span>gawandeep75@gmail.com</span>
+      <span class="font-mono" style="font-size:9px;opacity:0.65;">COPY</span>
+    </button>
+    <div class="contact-links font-mono">
+      <a href="https://github.com/Gawandeepkaur20" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/gawandeep-kaur-b2671b322" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="GAWANDEEP-KAUR-CV.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+    </div>
+    <div class="contact-sig">Gawandeep Kaur</div>
+    <div class="footer-bar">
+      <span>© 2026 Gawandeep Kaur</span>
+      <span id="ist-clock">Punjab, IN · --:--:-- IST</span>
+      <button id="back-top" style="color:var(--pure-white);">Back to top ↑</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">Email copied to clipboard</div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="font-serif" id="lb-title" style="font-size:20px;">Preview</div>
+        <button id="lb-close" class="font-mono" style="padding:6px 12px;border:1px solid rgba(255,255,255,0.2);border-radius:999px;">Close ✕</button>
+      </div>
+      <img id="lb-img" src="" alt="Fullscreen preview" />
+    </div>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Lenis wired into GSAP ScrollTrigger
+    const lenis = new Lenis({ smoothWheel: true, lerp: 0.08 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // Hero entrance
+    gsap.from('.hero-mask span', { y: '110%', duration: 0.9, stagger: 0.14, ease: 'power4.out' });
+    gsap.from('.hero-pill, .hero-quote', { y: 20, opacity: 0, duration: 0.8, delay: 0.35, ease: 'power3.out' });
+
+    // =====================================================================
+    // 1. THREE.JS HERO CYLINDER RING (8 softly dimmed curved planes)
+    // =====================================================================
+    (function initHeroRing() {
+      const canvas = document.getElementById('hero-ring-canvas');
+      if (!canvas || !window.THREE) return;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(48, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.set(0, 0, 0.1);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+
+      const files = [
+        'boutique_dash.png', 'boutique_dash2.png', 'blog_dash.png', 'blog_gen.png',
+        'career_dash.png', 'career_chat.png', 'object_dash.png', 'object_cam.png'
+      ];
+      const loader = new THREE.TextureLoader();
+      const group = new THREE.Group();
+      const radius = 6.2;
+
+      files.forEach((src, i) => {
+        const angle = (i / files.length) * Math.PI * 2;
+        const geo = new THREE.CylinderGeometry(radius, radius, 2.3, 18, 1, true, -0.26, 0.52);
+        const tex = loader.load(src);
+        const mat = new THREE.MeshBasicMaterial({
+          map: tex, side: THREE.DoubleSide, transparent: true, opacity: 0.34, color: 0xa3c4f1
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.rotation.y = angle;
+        group.add(mesh);
+      });
+      scene.add(group);
+
+      let heroActive = true;
+      new IntersectionObserver((entries) => { heroActive = entries[0].isIntersecting; }).observe(document.getElementById('hero'));
+
+      window.addEventListener('resize', () => {
+        camera.aspect = canvas.clientWidth / canvas.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      });
+
+      function animateRing() {
+        requestAnimationFrame(animateRing);
+        if (!heroActive) return;
+        group.rotation.y += 0.0022;
+        renderer.render(scene, camera);
+      }
+      animateRing();
+    })();
+
+    // =====================================================================
+    // 2. WHY ME / THE DOOR (pinned ~5 screens, scrubbed 3D open -> About)
+    // =====================================================================
+    (function initDoor() {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#door-section',
+          start: 'top top',
+          end: '+=420%',
+          pin: true,
+          scrub: 0.9
+        }
+      });
+
+      // Sink hero slightly as door rises
+      gsap.to('#hero', {
+        scale: 0.92,
+        filter: 'brightness(0.45)',
+        scrollTrigger: { trigger: '#door-section', start: 'top 95%', end: 'top top', scrub: true }
+      });
+
+      // Count up 4 counters
+      document.querySelectorAll('.door-counter .num').forEach((el) => {
+        const target = parseFloat(el.dataset.target);
+        const dec = parseInt(el.dataset.dec, 10);
+        const plus = el.dataset.plus === '1';
+        const obj = { v: 0 };
+        gsap.to(obj, {
+          v: target,
+          duration: 1.4,
+          scrollTrigger: { trigger: '#door-section', start: 'top 70%', once: true },
+          onUpdate: () => {
+            el.textContent = obj.v.toFixed(dec) + (plus ? '+' : '');
+          }
+        });
+      });
+
+      tl.to('#door-content', { opacity: 0.25, duration: 0.4 })
+        .to('#door-left', { rotateY: -115, filter: 'brightness(0.45)', duration: 1.2, ease: 'power2.inOut' }, '<')
+        .to('#door-right', { rotateY: 115, filter: 'brightness(0.45)', duration: 1.2, ease: 'power2.inOut' }, '<')
+        .to('#arch-frame', { scale: 3.6, opacity: 0, duration: 1.1, ease: 'power2.in' }, '-=0.4')
+        .to('#about-inside', { opacity: 1, duration: 0.9 }, '-=0.7')
+        .to({}, { duration: 1.2 }) // hold About
+        .to('#about-inside', { opacity: 0, duration: 0.7 })
+        .to('#arch-frame', { scale: 1, opacity: 1, duration: 0.7 }, '<')
+        .to('#door-left', { rotateY: 0, filter: 'brightness(1)', duration: 0.9 }, '<')
+        .to('#door-right', { rotateY: 0, filter: 'brightness(1)', duration: 0.9 }, '<');
+    })();
+
+    // =====================================================================
+    // 3. WORK, THE STUDIO (01 / 07 curved reel)
+    // =====================================================================
+    const STUDIO_ITEMS = [
+      {
+        img: './deciscope.png',
+        kind: 'Decision AI · Streamlit',
+        title: 'DeciScope',
+        line: 'Multimodal decision workspace with scoring, what-if scenarios, and reports.',
+        url: 'https://deciscope.streamlit.app/'
+      },
+      {
+        img: './object_dash.png',
+        kind: 'Computer Vision · OpenCV',
+        title: 'Object Detection & Tracking',
+        line: 'Image and video object detection and tracking dashboard.'
+      },
+      {
+        img: './aimultiverse.png',
+        kind: 'Multi-Tool AI · Gemini',
+        title: 'AI Multiverse',
+        line: 'Multi-personality chat, Pollinations image studio, and session memory.',
+        url: 'https://personalmultiverse.streamlit.app/'
+      },
+      {
+        img: './signal_dash.png',
+        kind: 'AI Workflows',
+        title: 'Signal Zero',
+        line: 'Structured dashboard, action monitoring, and memory views.'
+      },
+      {
+        img: './lifeos.png',
+        kind: 'Wellbeing AI · Streamlit',
+        title: 'Life-OS Wellbeing Dashboard',
+        line: 'Screen-time analytics, Groq wellness coaching, voice journal, and PDF reports.',
+        url: 'https://digital-wellbeing-dashboard.streamlit.app/'
+      },
+      {
+        img: './routehive.png',
+        kind: 'Mobile · Flutter & Firebase',
+        title: 'RouteHive',
+        line: 'Community ride sharing, trip planning, chat, and Google Maps routes.',
+        portrait: true
+
+      },
+      {
+        img: './signal_ch1.png',
+        kind: 'Signal Zero · Channels',
+        title: 'Signal Zero — Channel View',
+        line: 'Secondary signal stream and workflow diagnostics.'
+      }
+    ];
+    let studioIndex = 0;
+
+   (function initStudio() {
+  const stage = document.getElementById('reel-stage');
+  if (!stage) return;
+  stage.innerHTML = '';
+
+  const cards = STUDIO_ITEMS.map((item, i) => {
+    const div = document.createElement('div');
+   
+div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
+   
+    div.innerHTML = `<img src="${item.img}" alt="${item.title}" loading="${i === 0 ? 'eager' : 'lazy'}" onerror="this.onerror=null;this.src='https://placehold.co/800x500/11141b/84afe5?text=${encodeURIComponent(item.title)}';" />`;
+    div.addEventListener('click', () => {
+      if (i === studioIndex) {
+        openLightbox(item.img, item.title);
+      } else {
+        renderReel(i);
+      }
+    });
+    stage.appendChild(div);
+    return div;
+  });
+
+  function renderReel(idx) {
+    studioIndex = Math.max(0, Math.min(STUDIO_ITEMS.length - 1, idx));
+    cards.forEach((card, i) => {
+      const offset = i - studioIndex;
+      const abs = Math.abs(offset);
+      card.classList.toggle('is-active', i === studioIndex);
+      card.style.transform = `translateX(${offset * 66}%) rotateY(${-offset * 22}deg) scale(${1 - Math.min(abs, 2) * 0.14})`;
+      card.style.opacity = abs > 2 ? '0' : `${1 - abs * 0.34}`;
+      card.style.zIndex = `${20 - abs}`;
+      card.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+    });
+    const cur = STUDIO_ITEMS[studioIndex];
+    document.getElementById('work-counter').textContent = `0${studioIndex + 1} / 07`;
+    document.getElementById('work-kind').textContent = cur.kind;
+    document.getElementById('work-title').textContent = cur.title;
+    document.getElementById('work-line').textContent = cur.line;
+  }
+  renderReel(0);
+
+  ScrollTrigger.create({
+    trigger: '#work',
+    start: 'top top',
+    end: '+=320%',
+    pin: true,
+    scrub: 0.7,
+    onUpdate: (self) => renderReel(Math.min(STUDIO_ITEMS.length - 1, Math.floor(self.progress * STUDIO_ITEMS.length)))
+  });
+
+  document.getElementById('work-lightbox-btn').addEventListener('click', () => {
+    const cur = STUDIO_ITEMS[studioIndex];
+    openLightbox(cur.img, cur.title);
+  });
+})();
+
+      
+
+      
+
+    // =====================================================================
+    // 4. CORE PROJECTS (01 / 03, 3 beats + white browser window)
+    // =====================================================================
+    const CORE_PROJECTS = [
+      {
+        name: 'TRENDORA',
+        kind: 'Full-Stack + AI',
+        hook: 'Boutique management with RBAC, Razorpay payments, and AI fashion tools.',
+        stack: 'React.js · Node.js · Express.js · MongoDB · Redux Toolkit · JWT · Razorpay',
+        liveUrl: 'https://boutique-management-system-sable.vercel.app/',
+        gallery: [
+          { img: './boutique_dash.png', label: 'Dashboard' },
+          { img: './orders.png', label: 'Orders & Invoices' },
+          { img: './fashion.png', label: 'AI Fashion Advisor' }
+        ],
+        beats: [
+          ['Problem', 'Boutique teams need a reliable way to manage customers, workers, measurements, orders, invoices, payments, and business visibility without scattered manual records.', 'BEAT 01 · PROBLEM', 'RBAC + Razorpay'],
+          ['Solution', 'Built a centralized MERN platform with secure access, customer and worker modules, order lifecycle tracking, measurement records, invoice generation, dashboard analytics, Razorpay payment integration, AI size recommendation, and Fashion Advisor functionality.', 'BEAT 02 · SOLUTION', 'AI Size + Advisor'],
+          ['Architecture', 'Developed with React.js, Node.js, Express.js, MongoDB, Redux Toolkit, JWT authentication, Razorpay integration, and modular dashboard components.', 'BEAT 03 · ARCHITECTURE', 'MERN + Redux']
+        ]
+      },
+      {
+        name: 'ZENTICLE',
+        kind: 'MERN + AI Editorial',
+        hook: 'Blogging platform with JWT auth, rich-text editing, Unsplash media, and AI drafts.',
+        stack: 'React.js · Node.js · MongoDB · Redux · JWT · Unsplash · AI Generation',
+        liveUrl: 'https://zenticle.vercel.app/',
+        gallery: [
+          { img: './blog_dash.png', label: 'Editor Dash' },
+          { img: './blog_gen.png', label: 'AI Draft Gen' },
+          { img: './post.png', label: 'Published Post' }
+        ],
+        beats: [
+          ['Problem', 'Blogging platforms need secure author workflows, media handling, editor tools, and faster drafting support.', 'BEAT 01 · PROBLEM', 'Author Workflows'],
+          ['Solution', 'Developed a full-stack platform with authentication, rich-text editing, image upload flows, Unsplash integration, and AI-assisted blog generation.', 'BEAT 02 · SOLUTION', 'Editor + Media'],
+          ['Architecture', 'Built with React.js, Node.js, MongoDB, Redux, JWT authentication, editor components, media handling, and AI generation modules.', 'BEAT 03 · ARCHITECTURE', 'MERN + Redux']
+        ]
+      },
+      {
+        name: 'CareerPilot AI',
+        kind: 'Generative AI · Python',
+        hook: 'Career guidance, interview prep, resume analysis, and interactive AI chat.',
+        stack: 'Python · Streamlit · Gemini API · Prompt Workflows · Resume Processing',
+        liveUrl: 'https://github.com/Gawandeepkaur20/CodeAlpha_Chatbot-for-FAQs.git',
+        gallery: [
+          { img: './career_dash.png', label: 'Guidance Hub' },
+          { img: './career_chat.png', label: 'AI Chat' },
+          { img: './career_resume.png', label: 'Resume Check' }
+        ],
+        beats: [
+          ['Problem', 'Students often need structured help understanding career paths, resume gaps, and interview preparation workflows.', 'BEAT 01 · PROBLEM', 'Career Clarity'],
+          ['Solution', 'Built a Streamlit application using Gemini API and prompt engineering to provide career recommendations, resume analysis, interview support, and AI chat.', 'BEAT 02 · SOLUTION', 'Gemini Workflows'],
+          ['Architecture', 'Implemented with Python, Streamlit, Gemini API integration, prompt workflows, resume processing, and structured guidance modules.', 'BEAT 03 · ARCHITECTURE', 'Python + Streamlit']
+        ]
+      }
+    ];
+
+    (function initCoreProjects() {
+      let currentProj = 0;
+      let currentBeat = 0;
+
+      function renderThumbs(pIdx, bIdx) {
+        const thumbsEl = document.getElementById('win-thumbs');
+        const p = CORE_PROJECTS[pIdx];
+        thumbsEl.innerHTML = p.gallery.map((g, i) => `
+          <button type="button" class="win-thumb ${i === bIdx ? 'active' : ''}" data-b="${i}" aria-label="${g.label}">
+            <img src="${g.img}" alt="${p.name} ${g.label}" onerror="this.onerror=null;this.src='https://placehold.co/320x200/11141b/84afe5?text=${encodeURIComponent(g.label)}';" />
+          </button>
+        `).join('');
+
+        thumbsEl.querySelectorAll('.win-thumb').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyState(currentProj, parseInt(btn.dataset.b, 10));
+          });
+        });
+      }
+
+      function applyState(pIdx, bIdx) {
+        currentProj = pIdx;
+        currentBeat = bIdx;
+        const p = CORE_PROJECTS[pIdx];
+        const b = p.beats[bIdx];
+        const shot = p.gallery[bIdx] || p.gallery[0];
+
+        document.getElementById('proj-counter').textContent = `0${pIdx + 1} / 03`;
+        document.getElementById('cp-kind').textContent = p.kind;
+        document.getElementById('cp-name').textContent = p.name;
+        document.getElementById('cp-hook').textContent = p.hook;
+        document.getElementById('cp-stack').textContent = p.stack;
+        document.getElementById('beat-kicker').textContent = b[0];
+        document.getElementById('beat-text').textContent = b[1];
+        document.getElementById('win-url').textContent = p.liveUrl;
+        const liveBtn = document.getElementById('cp-live-btn');
+        if (liveBtn) {
+          liveBtn.href = p.liveUrl || 'https://github.com/Gawandeepkaur20';
+        }
+
+        const img = document.getElementById('win-img');
+        if (img.getAttribute('src') !== shot.img) img.src = shot.img;
+        document.getElementById('win-beat-tag').textContent = b[2];
+        document.getElementById('win-metric').textContent = b[3];
+
+        document.querySelectorAll('#beat-dots span').forEach((d, i) => d.classList.toggle('active', i === bIdx));
+        document.querySelectorAll('.proj-tab-btn').forEach((t, i) => t.classList.toggle('active', i === pIdx));
+        renderThumbs(pIdx, bIdx);
+      }
+
+      applyState(0, 0);
+
+      const st = ScrollTrigger.create({
+        trigger: '#projects',
+        start: 'top top',
+        end: '+=420%',
+        pin: true,
+        scrub: 0.6,
+        onUpdate: (self) => {
+          const total = self.progress * 9;
+          const pIdx = Math.min(2, Math.floor(total / 3));
+          const bIdx = Math.min(2, Math.floor(total % 3));
+          if (pIdx !== currentProj || bIdx !== currentBeat) {
+            applyState(pIdx, bIdx);
+          }
+        }
+      });
+
+      document.querySelectorAll('.proj-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pIdx = parseInt(btn.dataset.p, 10);
+          const targetScroll = st.start + (st.end - st.start) * (pIdx / 3 + 0.02);
+          lenis.scrollTo(targetScroll);
+        });
+      });
+    })();
+
+    // =====================================================================
+    // 5. SKILLS (60Hz 2D physics solver, 3 tones, paused off-screen)
+    // =====================================================================
+    (function initSkillsPhysics() {
+      const canvas = document.getElementById('skills-canvas');
+      const ctx = canvas.getContext('2d');
+      const items = [
+        ['C++', 'core'], ['Python', 'core'], ['JavaScript', 'core'], ['DSA', 'core'], ['DBMS', 'core'], ['OOP', 'core'],
+        ['React', 'ai'], ['Express.js', 'ai'], ['Redux Toolkit', 'ai'], ['Gemini API', 'ai'], ['OpenCV', 'ai'], ['Streamlit', 'ai'],
+        ['Node.js', 'plat'], ['MongoDB Atlas', 'plat'], ['REST APIs', 'plat'], ['JWT Auth', 'plat'], ['Vercel', 'plat'], ['GitHub', 'plat']
+      ];
+
+      let balls = [];
+      let pointer = { x: -9999, y: -9999, px: -9999, py: -9999, drag: null };
+      let active = false;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = canvas.clientWidth * dpr;
+        canvas.height = canvas.clientHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!balls.length) spawn();
+      }
+
+      function spawn() {
+        const w = canvas.clientWidth;
+        const r = Math.max(30, Math.min(48, w / 28));
+        balls = items.map(([label, tone], i) => ({
+          label, tone, r,
+          x: 60 + ((i * 97) % Math.max(120, w - 120)),
+          y: -r * 2 - i * 38,
+          vx: (Math.random() - 0.5) * 2,
+          vy: 0
+        }));
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      new IntersectionObserver((entries) => { active = entries[0].isIntersecting; }).observe(document.getElementById('skills'));
+      ScrollTrigger.create({ trigger: '#skills', start: 'top top', end: '+=100%', pin: true });
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+      }
+      canvas.addEventListener('pointerdown', (e) => {
+        const p = getPos(e);
+        pointer.x = p.x; pointer.y = p.y; pointer.px = p.x; pointer.py = p.y;
+        const hit = balls.find((b) => Math.hypot(b.x - p.x, b.y - p.y) <= b.r);
+        if (hit) pointer.drag = hit;
+      });
+      window.addEventListener('pointermove', (e) => {
+        const p = getPos(e);
+        pointer.px = pointer.x; pointer.py = pointer.y;
+        pointer.x = p.x; pointer.y = p.y;
+        if (pointer.drag) {
+          pointer.drag.x = p.x;
+          pointer.drag.y = p.y;
+          pointer.drag.vx = (p.x - pointer.px) * 0.6;
+          pointer.drag.vy = (p.y - pointer.py) * 0.6;
+        }
+      });
+      window.addEventListener('pointerup', () => { pointer.drag = null; });
+
+      const STEP = 1 / 60;
+      let acc = 0, last = performance.now();
+
+      function stepPhysics() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        for (const b of balls) {
+          if (b === pointer.drag) continue;
+          b.vy += 0.36;
+          // cursor push
+          const dx = b.x - pointer.x, dy = b.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0 && dist < b.r + 36) {
+            const f = (b.r + 36 - dist) * 0.08;
+            b.vx += (dx / dist) * f;
+            b.vy += (dy / dist) * f;
+          }
+          b.x += b.vx; b.y += b.vy;
+          b.vx *= 0.992; b.vy *= 0.992;
+
+          if (b.x - b.r < 0) { b.x = b.r; b.vx *= -0.7; }
+          if (b.x + b.r > w) { b.x = w - b.r; b.vx *= -0.7; }
+          if (b.y + b.r > h) { b.y = h - b.r; b.vy *= -0.62; }
+        }
+        // 6 collision iterations
+        for (let it = 0; it < 6; it++) {
+          for (let i = 0; i < balls.length; i++) {
+            for (let j = i + 1; j < balls.length; j++) {
+              const a = balls[i], b = balls[j];
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy) || 0.001;
+              const minD = a.r + b.r;
+              if (dist < minD) {
+                const overlap = (minD - dist) * 0.5;
+                const nx = dx / dist, ny = dy / dist;
+                a.x -= nx * overlap; a.y -= ny * overlap;
+                b.x += nx * overlap; b.y += ny * overlap;
+              }
+            }
+          }
+        }
+      }
+
+      function draw() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        for (const b of balls) {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          if (b.tone === 'core') {
+            ctx.fillStyle = '#0a0b0f';
+            ctx.fill();
+          } else if (b.tone === 'ai') {
+            ctx.fillStyle = '#84afe5';
+            ctx.fill();
+          } else {
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(10,11,15,0.22)';
+            ctx.stroke();
+          }
+          ctx.fillStyle = b.tone === 'core' ? '#ffffff' : '#0a0b0f';
+          ctx.font = '500 12px "Inter Tight", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(b.label, b.x, b.y);
+        }
+      }
+
+      function loop(now) {
+        requestAnimationFrame(loop);
+        if (!active) { last = now; return; }
+        acc += Math.min(0.05, (now - last) / 1000);
+        last = now;
+        while (acc >= STEP) { stepPhysics(); acc -= STEP; }
+        draw();
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    // =====================================================================
+    // 6. JOURNEY (dial ring 2023-2027)
+    // =====================================================================
+    (function initJourney() {
+      const milestones = [
+        { year: '2023', period: 'Aug 2023', title: 'B.Tech Computer Science & Engineering', place: 'Punjabi University Patiala · CGPA 8.74', line: 'Started CSE degree with core coursework in DSA, OS, DBMS, OOP, and Networks.' },
+        { year: '2024', period: '2024', title: 'Google Cloud Arcade Facilitator', place: 'Premium Milestone', line: 'Completed cloud labs and milestones as a facilitator.' },
+        { year: '2025', period: 'Jun – Jul 2025', title: 'MERN Stack Intern', place: 'Dotsquares Pvt Ltd.', line: 'Built full-stack applications, REST integrations, and technical documentation.' },
+        { year: '2026', period: 'Jun – Jul 2026', title: 'Artificial Intelligence Intern', place: 'CodeAlpha', line: 'Developed AI chatbots and OpenCV object detection pipelines in Python.' },
+        { year: '2027', period: 'May 2027', title: 'Graduation & Next Chapter', place: 'Punjabi University Patiala', line: 'Shipping production full-stack software and applied AI systems.' }
+      ];
+
+      // Quarter ticks
+      const ticksG = document.getElementById('dial-ticks');
+      for (let i = 0; i < 20; i++) {
+        const a = (i / 20) * Math.PI * 2 - Math.PI / 2;
+        const r1 = i % 5 === 0 ? 116 : 124;
+        const r2 = 140;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', 160 + Math.cos(a) * r1);
+        line.setAttribute('y1', 160 + Math.sin(a) * r1);
+        line.setAttribute('x2', 160 + Math.cos(a) * r2);
+        line.setAttribute('y2', 160 + Math.sin(a) * r2);
+        line.setAttribute('stroke', 'rgba(10,11,15,0.4)');
+        line.setAttribute('stroke-width', i % 5 === 0 ? '2' : '1');
+        ticksG.appendChild(line);
+      }
+
+      const arc = document.getElementById('dial-arc');
+      const hand = document.getElementById('dial-hand');
+      const circ = 2 * Math.PI * 132;
+
+      function updateDial(p) {
+        const idx = Math.min(milestones.length - 1, Math.floor(p * milestones.length));
+        const m = milestones[idx];
+        const angle = p * 360;
+        arc.style.strokeDashoffset = circ * (1 - p);
+        hand.setAttribute('transform', `rotate(${angle} 160 160)`);
+        document.getElementById('dial-year').textContent = m.year;
+        document.getElementById('ms-period').textContent = m.period;
+        document.getElementById('ms-title').textContent = m.title;
+        document.getElementById('ms-place').textContent = m.place;
+        document.getElementById('ms-line').textContent = m.line;
+      }
+      updateDial(0.05);
+
+      ScrollTrigger.create({
+        trigger: '#journey',
+        start: 'top top',
+        end: '+=240%',
+        pin: true,
+        scrub: 0.7,
+        onUpdate: (self) => updateDial(Math.max(0.04, self.progress))
+      });
+    })();
+
+    // =====================================================================
+    // 7. RECOGNITION (01 / 04 achievements + certifications register)
+    // =====================================================================
+    (function initRecognition() {
+      const achs = [
+        { num: '8.74', cap: 'B.Tech CSE CGPA', sub: 'Punjabi University Patiala', pct: 87 },
+        { num: '03', cap: 'Industry Internships', sub: 'Dotsquares ,MSoT & CodeAlpha', pct: 50 },
+        { num: '10', cap: 'TechSprint Hackathon Top 10', sub: 'National Finalist', pct: 78 },
+        { num: '2024', cap: 'Google Cloud Arcade Facilitator', sub: 'Premium Milestone', pct: 100 }
+      ];
+      const certRows = Array.from(document.querySelectorAll('#cert-register .cert-item'));
+
+      function updateRecog(p) {
+        const aIdx = Math.min(achs.length - 1, Math.floor(p * achs.length));
+        const a = achs[aIdx];
+        document.getElementById('ach-counter').textContent = `0${aIdx + 1} / 04 · Achievements`;
+        document.getElementById('ach-num').textContent = a.num;
+        document.getElementById('ach-caption').textContent = a.cap;
+        document.getElementById('ach-sub').textContent = a.sub;
+        document.getElementById('ach-bar-fill').style.width = `${a.pct}%`;
+
+        const cCount = Math.max(1, Math.min(certRows.length, Math.ceil(p * certRows.length)));
+        document.getElementById('cert-counter').textContent = `${cCount} / 5 · Certifications`;
+        certRows.forEach((row, i) => {
+          row.classList.toggle('active', i < cCount);
+          row.classList.toggle('newest', i === cCount - 1);
+        });
+      }
+      updateRecog(0.1);
+
+      ScrollTrigger.create({
+        trigger: '#recognition',
+        start: 'top top',
+        end: '+=240%',
+        pin: true,
+        scrub: 0.7,
+        onUpdate: (self) => updateRecog(self.progress)
+      });
+    })();
+
+    // =====================================================================
+    // 8. CONTACT (copy toast, live IST clock, lightbox)
+    // =====================================================================
+    document.getElementById('copy-email').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = 'gawandeep75@gmail.com';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    });
+
+    function tickIST() {
+      const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true });
+      document.getElementById('ist-clock').textContent = `Punjab, IN · ${t} IST`;
+    }
+    tickIST();
+    setInterval(tickIST, 1000);
+
+    document.getElementById('back-top').addEventListener('click', () => lenis.scrollTo(0));
+
+   const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+
+    function openLightbox(src, title) {
+      const isPortrait = src.includes('routehive');
+      lbImg.style.width = isPortrait ? 'auto' : '100%';
+      lbImg.style.margin = isPortrait ? '12px auto 0' : '12px 0 0';
+      lbImg.style.display = 'block';
+      lbImg.src = src;
+      lbTitle.textContent = title;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
