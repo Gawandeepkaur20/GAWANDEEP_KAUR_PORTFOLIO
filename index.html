@@ -172,15 +172,33 @@
       height: 100%;
       z-index: 1;
     }
+   
     .hero-shade {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 56% 52%, transparent 25%, rgba(7,8,12,0.72) 78%, #07080c 100%),
-        linear-gradient(180deg, rgba(7,8,12,0.45) 0%, transparent 30%, rgba(7,8,12,0.92) 100%);
-    }
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 56% 52%, transparent 32%, rgba(7,8,12,0.52) 82%, #07080c 100%),
+    linear-gradient(180deg, rgba(7,8,12,0.28) 0%, rgba(7,8,12,0.08) 42%, rgba(7,8,12,0.82) 100%);
+}
+
+@media (max-width: 860px) {
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(7,8,12,0.72) 0%, rgba(7,8,12,0.32) 48%, rgba(7,8,12,0.88) 100%);
+  }
+  .hero-left {
+    top: calc(var(--nav-h) + 24px);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+  }
+  .hero-portrait-wrap {
+    left: 50%;
+    height: 52svh;
+  }
+  .hero-portrait-wrap img {
+    filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65)) brightness(1.08);
+  }
+}
     .hero-portrait-wrap {
   position: absolute;
   bottom: 0;
@@ -1792,6 +1810,7 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
     // =====================================================================
     (function initSkillsPhysics() {
       const canvas = document.getElementById('skills-canvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const items = [
         ['C++', 'core'], ['Python', 'core'], ['JavaScript', 'core'], ['DSA', 'core'], ['DBMS', 'core'], ['OOP', 'core'],
@@ -1801,33 +1820,75 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
 
       let balls = [];
       let pointer = { x: -9999, y: -9999, px: -9999, py: -9999, drag: null };
-      let active = false;
+      let active = true;
 
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = canvas.clientWidth * dpr;
-        canvas.height = canvas.clientHeight * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (!balls.length) spawn();
+      function computeRadii(w) {
+        const isMobile = w < 640;
+        ctx.save();
+        ctx.font = isMobile ? '500 11px "Inter Tight", sans-serif' : '500 12px "Inter Tight", sans-serif';
+        const radii = items.map(([label]) => {
+          const textW = ctx.measureText(label).width;
+          const minR = isMobile ? 32 : 38;
+          return Math.max(minR, Math.ceil(textW / 2 + (isMobile ? 12 : 16)));
+        });
+        ctx.restore();
+        return radii;
       }
 
-      function spawn() {
+      function spawn(w, h) {
+        const radii = computeRadii(w);
+        balls = items.map(([label, tone], i) => {
+          const r = radii[i];
+          const usableW = Math.max(r * 2 + 16, w - (r * 2 + 32));
+          return {
+            label, tone, r,
+            x: r + 16 + ((i * 97) % usableW),
+            y: Math.min(h - r - 10, 40 + (i % 3) * 55),
+            vx: (Math.random() - 0.5) * 1.5,
+            vy: 0
+          };
+        });
+      }
+
+      function resize() {
         const w = canvas.clientWidth;
-        const r = Math.max(30, Math.min(48, w / 28));
-        balls = items.map(([label, tone], i) => ({
-          label, tone, r,
-          x: 60 + ((i * 97) % Math.max(120, w - 120)),
-          y: -r * 2 - i * 38,
-          vx: (Math.random() - 0.5) * 2,
-          vy: 0
-        }));
+        const h = canvas.clientHeight;
+        if (w <= 0 || h <= 0) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (!balls.length) {
+          spawn(w, h);
+        } else {
+          const radii = computeRadii(w);
+          balls.forEach((b, i) => {
+            b.r = radii[i];
+            b.x = Math.max(b.r, Math.min(w - b.r, b.x));
+            b.y = Math.max(b.r, Math.min(h - b.r, b.y));
+          });
+        }
       }
 
       resize();
       window.addEventListener('resize', resize);
+      setTimeout(resize, 250);
 
-      new IntersectionObserver((entries) => { active = entries[0].isIntersecting; }).observe(document.getElementById('skills'));
-      ScrollTrigger.create({ trigger: '#skills', start: 'top top', end: '+=100%', pin: true });
+      const skillsSec = document.getElementById('skills');
+      if (skillsSec && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          active = entries[0].isIntersecting || entries[0].boundingClientRect.top < window.innerHeight;
+        }, { threshold: 0 }).observe(skillsSec);
+      }
+      ScrollTrigger.create({
+        trigger: '#skills',
+        start: 'top top',
+        end: '+=100%',
+        pin: true,
+        onRefresh: resize
+      });
 
       function getPos(e) {
         const rect = canvas.getBoundingClientRect();
@@ -1845,10 +1906,12 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
         pointer.px = pointer.x; pointer.py = pointer.y;
         pointer.x = p.x; pointer.y = p.y;
         if (pointer.drag) {
-          pointer.drag.x = p.x;
-          pointer.drag.y = p.y;
-          pointer.drag.vx = (p.x - pointer.px) * 0.6;
-          pointer.drag.vy = (p.y - pointer.py) * 0.6;
+          const w = canvas.clientWidth;
+          const h = canvas.clientHeight;
+          pointer.drag.x = Math.max(pointer.drag.r, Math.min(w - pointer.drag.r, p.x));
+          pointer.drag.y = Math.max(pointer.drag.r, Math.min(h - pointer.drag.r, p.y));
+          pointer.drag.vx = (p.x - pointer.px) * 0.5;
+          pointer.drag.vy = (p.y - pointer.py) * 0.5;
         }
       });
       window.addEventListener('pointerup', () => { pointer.drag = null; });
@@ -1858,10 +1921,11 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
 
       function stepPhysics() {
         const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (w <= 0 || h <= 0 || !balls.length) return;
+
         for (const b of balls) {
           if (b === pointer.drag) continue;
           b.vy += 0.36;
-          // cursor push
           const dx = b.x - pointer.x, dy = b.y - pointer.y;
           const dist = Math.hypot(dx, dy);
           if (dist > 0 && dist < b.r + 36) {
@@ -1872,11 +1936,11 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
           b.x += b.vx; b.y += b.vy;
           b.vx *= 0.992; b.vy *= 0.992;
 
-          if (b.x - b.r < 0) { b.x = b.r; b.vx *= -0.7; }
-          if (b.x + b.r > w) { b.x = w - b.r; b.vx *= -0.7; }
-          if (b.y + b.r > h) { b.y = h - b.r; b.vy *= -0.62; }
+          if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * 0.7; }
+          if (b.x + b.r > w) { b.x = w - b.r; b.vx = -Math.abs(b.vx) * 0.7; }
+          if (b.y - b.r < 0) { b.y = b.r; b.vy = Math.abs(b.vy) * 0.5; }
+          if (b.y + b.r > h) { b.y = h - b.r; b.vy = -Math.abs(b.vy) * 0.62; }
         }
-        // 6 collision iterations
         for (let it = 0; it < 6; it++) {
           for (let i = 0; i < balls.length; i++) {
             for (let j = i + 1; j < balls.length; j++) {
@@ -1887,8 +1951,10 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
               if (dist < minD) {
                 const overlap = (minD - dist) * 0.5;
                 const nx = dx / dist, ny = dy / dist;
-                a.x -= nx * overlap; a.y -= ny * overlap;
-                b.x += nx * overlap; b.y += ny * overlap;
+                a.x = Math.max(a.r, Math.min(w - a.r, a.x - nx * overlap));
+                a.y = Math.max(a.r, Math.min(h - a.r, a.y - ny * overlap));
+                b.x = Math.max(b.r, Math.min(w - b.r, b.x + nx * overlap));
+                b.y = Math.max(b.r, Math.min(h - b.r, b.y + ny * overlap));
               }
             }
           }
@@ -1897,6 +1963,7 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
 
       function draw() {
         const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (w <= 0 || h <= 0) return;
         ctx.clearRect(0, 0, w, h);
         for (const b of balls) {
           ctx.beginPath();
@@ -1914,8 +1981,9 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
             ctx.strokeStyle = 'rgba(10,11,15,0.22)';
             ctx.stroke();
           }
+          const fontSize = Math.max(10, Math.min(13, Math.floor(b.r * 0.34)));
           ctx.fillStyle = b.tone === 'core' ? '#ffffff' : '#0a0b0f';
-          ctx.font = '500 12px "Inter Tight", sans-serif';
+          ctx.font = `500 ${fontSize}px "Inter Tight", sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(b.label, b.x, b.y);
@@ -1932,7 +2000,6 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
       }
       requestAnimationFrame(loop);
     })();
-
     // =====================================================================
     // 6. JOURNEY (dial ring 2023-2027)
     // =====================================================================
