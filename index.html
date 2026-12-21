@@ -563,16 +563,17 @@
     /* =====================================================================
        3. WORK, THE STUDIO (black, pinned, 3D curved reel)
        ===================================================================== */
-    #work {
-      position: flex;
-      height: 100vh;
-      background: var(--bg-black);
-      overflow: hidden;
-      z-index: 20;
-       flex-direction: column;
+   #work {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  padding-bottom: 24px
- }
+  height: 100vh;
+  padding-bottom: 24px;
+  background: var(--bg-black);
+  overflow: hidden;
+  z-index: 20;
+}
     .studio-glow {
       position: absolute;
       inset: 0;
@@ -600,12 +601,20 @@
   position: relative;
   z-index: 4;
   width: 100%;
-  height: min(58vh, 520px);
-  margin-top: 20px;
+  height: min(46vh, 420px);
+  margin-top: 12px;
   perspective: 1200px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.studio-meta {
+  position: relative;
+  z-index: 8;
+  text-align: center;
+  padding: 12px 24px 8px;
+  background: linear-gradient(180deg, rgba(7,8,12,0) 0%, rgba(7,8,12,0.92) 35%, #07080c 100%);
 }
 
 .reel-card {
@@ -665,12 +674,7 @@
   }
 }
     
-    .studio-meta {
-      position: relative;
-      z-index: 5;
-      text-align: center;
-      padding: 18px 24px 0;
-    }
+    
     .studio-meta h3 { font-family: var(--font-serif); font-size: clamp(26px, 3.6vw, 40px); margin: 4px 0 6px; }
     .studio-meta p { color: var(--text-dim); font-size: 14px; margin-bottom: 12px; }
     .watch-btn {
