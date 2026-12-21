@@ -187,18 +187,50 @@
   .hero-shade {
   background: linear-gradient(180deg, rgba(7,8,12,0.55) 0%, rgba(7,8,12,0.12) 45%, rgba(7,8,12,0.75) 100%);
 }
-  #skills-canvas { touch-action: pan-y; }
+
+  #hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100svh;
+    min-height: 600px;
+    padding-top: calc(var(--nav-h) + 20px);
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
   .hero-left {
-    top: calc(var(--nav-h) + 24px);
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    padding: 0 20px;
+    z-index: 5;
   }
   .hero-portrait-wrap {
-    left: 50%;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
     height: 52svh;
+    width: 100%;
+    justify-content: center;
+    z-index: 3;
   }
   .hero-portrait-wrap img {
-    filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65)) brightness(1.08);
+    max-width: 92vw;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: none;
   }
+ 
+
+  #skills-canvas { touch-action: pan-y; }
+ 
+ 
+  
 }
     .hero-portrait-wrap {
   position: absolute;
@@ -928,7 +960,7 @@
     /* Mobile responsive stacking */
     @media (max-width: 860px) {
      
-      .hero-quote { display: none; }
+     
       .about-inside { grid-template-columns: 1fr; text-align: center; }
       .about-arch-img { max-width: 210px; margin: 0 auto; }
       .about-facts { grid-template-columns: repeat(2, 1fr); text-align: left; }
@@ -1008,11 +1040,8 @@
         max-width: none;
       }
       .hero-title { font-size: clamp(36px, 10vw, 52px); margin-bottom: 16px; }
-      .hero-portrait-wrap {
-        left: 50%;
-        height: 56svh;
-        max-width: 96vw;
-      }
+   
+  
       .hero-quote { display: none; }
 
       /* Door & About */
@@ -1528,12 +1557,20 @@
       });
 
       // Sink hero slightly as door rises
-      gsap.to('#hero', {
-        scale: 0.92,
-        filter: 'brightness(0.45)',
-        scrollTrigger: { trigger: '#door-section', start: 'top 95%', end: 'top top', scrub: true }
-      });
-
+  ScrollTrigger.matchMedia({
+  '(min-width: 861px)': () => {
+    gsap.to('#hero', {
+      scale: 0.92,
+      filter: 'brightness(0.45)',
+      scrollTrigger: {
+        trigger: '#door-section',
+        start: 'top 80%',
+        end: 'top top',
+        scrub: true
+      }
+    });
+  }
+});
       // Count up 4 counters
       document.querySelectorAll('.door-counter .num').forEach((el) => {
         const target = parseFloat(el.dataset.target);
