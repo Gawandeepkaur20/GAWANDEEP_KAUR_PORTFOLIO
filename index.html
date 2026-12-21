@@ -564,12 +564,15 @@
        3. WORK, THE STUDIO (black, pinned, 3D curved reel)
        ===================================================================== */
     #work {
-      position: relative;
+      position: flex;
       height: 100vh;
       background: var(--bg-black);
       overflow: hidden;
       z-index: 20;
-    }
+       flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 24px
+ }
     .studio-glow {
       position: absolute;
       inset: 0;
@@ -616,8 +619,9 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
   transition: transform 0.35s ease, opacity 0.35s ease;
   cursor: pointer;
-  -webkit-box-reflect: below 10px linear-gradient(transparent 55%, rgba(132, 175, 229, 0.16));
+ -webkit-box-reflect: below 6px linear-gradient(transparent 68%, rgba(132, 175, 229, 0.14));
 }
+
 .reel-card img {
   width: 100%;
   height: 100%;
