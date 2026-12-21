@@ -185,8 +185,9 @@
 
 @media (max-width: 860px) {
   .hero-shade {
-    background: linear-gradient(180deg, rgba(7,8,12,0.72) 0%, rgba(7,8,12,0.32) 48%, rgba(7,8,12,0.88) 100%);
-  }
+  background: linear-gradient(180deg, rgba(7,8,12,0.55) 0%, rgba(7,8,12,0.12) 45%, rgba(7,8,12,0.75) 100%);
+}
+  #skills-canvas { touch-action: pan-y; }
   .hero-left {
     top: calc(var(--nav-h) + 24px);
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
@@ -209,6 +210,8 @@
   pointer-events: none;
   display: flex;
   align-items: flex-end;
+  mix-blend-mode: normal; 
+  opacity: 1;
 }
 
 .hero-portrait {
@@ -220,12 +223,7 @@
   display: block;
 }
 
-@media (max-width: 768px) {
-  .hero-portrait-wrap {
-    left: 50%;
-    height: 55vh;
-  }
-}
+
     .hero-portrait-wrap img {
       height: 100%;
       width: auto;
@@ -630,7 +628,7 @@
     -webkit-box-reflect: none;
   }
 }
-    .reel-card img { width: 100%; height: 100%; object-fit: cover; }
+    
     .studio-meta {
       position: relative;
       z-index: 5;
@@ -929,7 +927,7 @@
 
     /* Mobile responsive stacking */
     @media (max-width: 860px) {
-      .hero-portrait-wrap { left: 62%; height: 64vh; }
+     
       .hero-quote { display: none; }
       .about-inside { grid-template-columns: 1fr; text-align: center; }
       .about-arch-img { max-width: 210px; margin: 0 auto; }
@@ -1237,7 +1235,7 @@
       <div class="sec-label">Selected work</div>
       <div class="font-mono" style="color:var(--blue-light);margin-top:6px;">Now screening</div>
     </div>
-    <div class="studio-counter" id="work-counter">01 / 08</div>
+    <div class="studio-counter" id="work-counter">01 / 07</div>
   </div>
 
   <div class="reel-stage" id="reel-stage"></div>
@@ -1473,16 +1471,23 @@
         'boutique_dash.png', 'boutique_dash2.png', 'blog_dash.png', 'blog_gen.png',
         'career_dash.png', 'career_chat.png', 'object_dash.png', 'object_cam.png'
       ];
+      
       const loader = new THREE.TextureLoader();
       const group = new THREE.Group();
       const radius = 6.2;
+
+      const isMobileRing = canvas.clientWidth < 860;
 
       files.forEach((src, i) => {
         const angle = (i / files.length) * Math.PI * 2;
         const geo = new THREE.CylinderGeometry(radius, radius, 2.3, 18, 1, true, -0.26, 0.52);
         const tex = loader.load(src);
         const mat = new THREE.MeshBasicMaterial({
-          map: tex, side: THREE.DoubleSide, transparent: true, opacity: 0.34, color: 0xa3c4f1
+          map: tex,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: isMobileRing ? 0.14 : 0.34,
+          color: isMobileRing ? 0xffffff : 0xa3c4f1
         });
         const mesh = new THREE.Mesh(geo, mat);
         mesh.rotation.y = angle;
@@ -1817,7 +1822,7 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
         ['React', 'ai'], ['Express.js', 'ai'], ['Redux Toolkit', 'ai'], ['Gemini API', 'ai'], ['OpenCV', 'ai'], ['Streamlit', 'ai'],
         ['Node.js', 'plat'], ['MongoDB Atlas', 'plat'], ['REST APIs', 'plat'], ['JWT Auth', 'plat'], ['Vercel', 'plat'], ['GitHub', 'plat']
       ];
-
+      
       let balls = [];
       let pointer = { x: -9999, y: -9999, px: -9999, py: -9999, drag: null };
       let active = true;
@@ -1882,13 +1887,17 @@ div.className = `reel-card${item.portrait ? ' is-portrait' : ''}`;
           active = entries[0].isIntersecting || entries[0].boundingClientRect.top < window.innerHeight;
         }, { threshold: 0 }).observe(skillsSec);
       }
-      ScrollTrigger.create({
-        trigger: '#skills',
-        start: 'top top',
-        end: '+=100%',
-        pin: true,
-        onRefresh: resize
-      });
+      ScrollTrigger.matchMedia({
+  '(min-width: 861px)': () => {
+    ScrollTrigger.create({
+      trigger: '#skills',
+      start: 'top top',
+      end: '+=100%',
+      pin: true,
+      onRefresh: resize
+    });
+  }
+});
 
       function getPos(e) {
         const rect = canvas.getBoundingClientRect();
